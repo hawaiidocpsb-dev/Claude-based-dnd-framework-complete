@@ -1,0 +1,46 @@
+{
+ "meta": {
+  "module": "<Module name> - an original build for <party> (keyed for 5e 2024)",
+  "companion_doc": "modules/<slug>/<slug>-keyed.md",
+  "brief": "modules/<slug>/DM_BRIEF.md",
+  "clock": "modules/<slug>/CLOCK.md",
+  "stat_blocks": "modules/<slug>/STAT_BLOCKS.md",
+  "built": "<session> - <date> - original, DM-built; FROZEN after the blind audit passes",
+  "status_vocab": "areas: unseen | seen (by eye or from a doorway) | explored (entered)",
+  "edge_confidence": "text = this key states it (the module is original; the key is the source)",
+  "rule": "Before any EXITS line, read this node's edges. Nothing exists outside this graph, except: <the off-map routes - walking out, flight, Teleport from outside any ward>. A breach through rock that reaches a keyed area joins the two like a door and creates no new space. Update status in the same write as the keyed-file annotation.",
+  "counts": {"areas": 0, "edges": 0, "combat_encounters": 0, "safe_rooms": 1},
+  "clock_rows": "Before · C1 (<telegraph>) · C2 (<telegraph>) · S (<what happens>) - see CLOCK.md"
+ },
+ "nodes": [
+  {
+   "id": "n01",
+   "key": "1",
+   "label": "<Area name, DM-side>",
+   "kind": "area",
+   "area_kind": "<exterior | room | shaft | cave | passage | stair>",
+   "parent": null,
+   "safe_room": false,
+   "encounter": "<Creature (SRD name, CR) - its bounds in a phrase> or null",
+   "treasure": ["<item (gp)>"],
+   "features": ["<feature - the numbers>"],
+   "status": "unseen",
+   "player_label": "<what the player would call it - NO sealed term>",
+   "player_note": "",
+   "history": []
+  }
+ ],
+ "edges": [
+  {
+   "source": "n01",
+   "target": "n02",
+   "target_label": "n02",
+   "how": "<door | stair | climb | shaft | crawl | trapdoor>",
+   "direction": null,
+   "locked": false,
+   "dc": null,
+   "note": "<both ends described, so it reads right from either side>",
+   "confidence": "text"
+  }
+ ]
+}

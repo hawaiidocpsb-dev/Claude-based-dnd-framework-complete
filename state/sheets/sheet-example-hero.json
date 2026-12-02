@@ -1,0 +1,137 @@
+{
+ "id": "example-hero",
+ "name": "Example Hero",
+ "player": "the player",
+ "md_file": "pc/pc-example-hero.md",
+ "species": "Human",
+ "classes": [
+  {
+   "class": "Wizard",
+   "subclass": null,
+   "level": 1
+  }
+ ],
+ "level_total": 1,
+ "xp": 0,
+ "xp_next": 300,
+ "abilities": {
+  "str": 8,
+  "dex": 14,
+  "con": 14,
+  "int": 16,
+  "wis": 12,
+  "cha": 10
+ },
+ "proficiency": 2,
+ "hp": {
+  "max": 8,
+  "current": 8,
+  "temp": 0,
+  "hit_dice": "1d6",
+  "hit_dice_left": 1
+ },
+ "ac": {
+  "value": 12,
+  "how": "no armour, Dex"
+ },
+ "speed": 30,
+ "initiative": "+2",
+ "saves": {
+  "str": "-1",
+  "dex": "+2",
+  "con": "+2",
+  "int": "+5",
+  "wis": "+3",
+  "cha": "+0",
+  "notes": "proficient: Int, Wis"
+ },
+ "skills": {
+  "Arcana": "+5",
+  "Investigation": "+5"
+ },
+ "passive_perception": 11,
+ "senses": [],
+ "languages": [
+  "Common"
+ ],
+ "spellcasting": {
+  "ability": "int",
+  "dc": 13,
+  "attack": "+5",
+  "cantrips": [
+   "Fire Bolt",
+   "Light",
+   "Mage Hand"
+  ],
+  "slots_max": {
+   "1": 2
+  },
+  "slots_left": {
+   "1": 2
+  },
+  "prepared_now": [
+   "Mage Armor",
+   "Magic Missile",
+   "Shield",
+   "Sleep"
+  ],
+  "prepared_list_name": null,
+  "always_prepared": [],
+  "rituals_free": [
+   "Detect Magic",
+   "Find Familiar"
+  ],
+  "free_castings": [],
+  "loadouts": {},
+  "running_effects": []
+ },
+ "resources": [
+  {
+   "name": "Arcane Recovery",
+   "max": 1,
+   "left": 1,
+   "recharge": "long",
+   "note": "once per day, on a short rest"
+  }
+ ],
+ "features": [
+  "Spellcasting",
+  "Ritual Adept",
+  "Arcane Recovery"
+ ],
+ "feats": [],
+ "weapon_masteries": [],
+ "attacks": [
+  {
+   "name": "Dagger",
+   "bonus": "+4",
+   "damage": "1d4+2 piercing",
+   "note": "finesse, light, thrown 20/60"
+  }
+ ],
+ "attunement": {
+  "max": 3,
+  "items": []
+ },
+ "carried": [
+  "dagger",
+  "spellbook",
+  "component pouch",
+  "explorer's pack"
+ ],
+ "consumables_on_person": [],
+ "conditions": [],
+ "exhaustion": 0,
+ "inspiration": null,
+ "companions": [],
+ "clocks": [],
+ "notes_mechanical": [
+  "EXAMPLE sheet - replace with your own character"
+ ],
+ "as_of": "S0 (example)",
+ "sources": [
+  "srd/classes.md"
+ ],
+ "conflicts": [],
+ "level_up_pending": null
+}

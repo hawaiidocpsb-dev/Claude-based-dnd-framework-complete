@@ -1,0 +1,21 @@
+#!/bin/sh
+# pre-commit — the campaign firewall gate.
+#
+# Wired in by:   git config core.hooksPath _tools/hooks
+# Lives in _tools/hooks/ rather than .git/hooks/ so it is TRACKED: .git/hooks
+# is not version-controlled and would not survive a clone or a re-init.
+#
+# Blocks a commit that would put build-ahead material into a player-readable
+# file, or that carries a truncated / null-padded file. This is the check that
+# no pre-send sentinel can do, because the leak is in the repo, not in a draft.
+#
+# Escape hatch:  git commit --no-verify     (use it knowingly, not reflexively)
+
+ROOT=$(git rev-parse --show-toplevel)
+python3 "$ROOT/_tools/firewall_check.py" || {
+    echo ""
+    echo "COMMIT BLOCKED — sentinel-17 firewall."
+    echo "Fix the findings above, or commit with --no-verify if you know why this is fine."
+    exit 1
+}
+exit 0

@@ -1,0 +1,18 @@
+{
+ "GAZ": {
+  "file": "canon/setting-gazetteer.md",
+  "title": "canon/setting-gazetteer.md - the player-safe digest of the owner's books (its last section is DM-reserve)",
+  "note": null,
+  "nopages": true
+ },
+ "BOOK1": {
+  "file": "_sources/text/_book1_text.md",
+  "title": "<Setting book title> (<publisher>, <year>; <edition>) - the period authority for <the campaign's year>",
+  "note": null
+ },
+ "BOOK2": {
+  "file": "_sources/text/_book2_text.md",
+  "title": "<Later setting book> (<year>) - set <later date>",
+  "note": "ERA: this book is set later than the campaign. Its people and later events are FUTURE HISTORY at this table; what holds is in canon/setting-gazetteer.md ## era."
+ }
+}

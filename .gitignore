@@ -1,0 +1,34 @@
+# --- what git does NOT track in a campaign folder built on this framework ---
+
+# Session snapshot zips. Git IS the backup; these are the thing it replaces.
+_backups/*
+!_backups/.gitkeep
+
+# Purchased books and their text: commercial, large, and never to be pushed anywhere public.
+*.pdf
+_sources/*
+!_sources/README.txt
+!_sources/books.example.json
+
+# The SRD is downloaded by each user (CC BY 4.0); it is not redistributed with the framework.
+srd/*
+!srd/README.txt
+
+# Generated files
+_tools/graph.json
+_tools/manifest.json
+_tools/roll_log.csv
+_tools/graph_viewer.html
+srd/_index.json
+
+# Stray archives and scratch
+*.zip
+filestodelete/
+_art/*/_raw_unsorted/
+_art/*/_pages/
+_art/*/_sheets/
+_art/*/_crops/
+
+# Python bytecode
+__pycache__/
+*.pyc

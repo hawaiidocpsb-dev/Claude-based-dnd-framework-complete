@@ -1,0 +1,18 @@
+#!/bin/sh
+# commit-msg — the sentinel-17 firewall on the commit MESSAGE .
+#
+# Wired in by:   git config core.hooksPath _tools/hooks   (the same line as pre-commit)
+# Why: pre-commit scans the files and never sees the message. A scan of the whole
+# history once found sealed terms in five commit messages - two of them
+# written that same week while describing firewall work. The log is as readable
+# as any file, and a message cannot be unwritten without rewriting history.
+#
+# Escape hatch:  git commit --no-verify     (use it knowingly, not reflexively)
+
+ROOT=$(git rev-parse --show-toplevel)
+python3 "$ROOT/_tools/firewall_check.py" --msg "$1" || {
+    echo ""
+    echo "COMMIT BLOCKED — sentinel-17 firewall, on the message. Reword it."
+    exit 1
+}
+exit 0

@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "stamp": "S0",
+  "heading": "## CURRENT INVENTORY",
+  "preamble": "## CURRENT INVENTORY\n\ninventory_stamp: S0",
+  "imported": "2026-11-29",
+  "note": "ONE BODY for where every item is. Edit through _tools/inventory.py; the markdown section is rendered."
+ },
+ "sections": [
+  {
+   "key": "ON THE PERSON",
+   "title": "ON THE PERSON",
+   "headers": [
+    "item",
+    "who",
+    "attuned",
+    "notes",
+    "since",
+    "file"
+   ],
+   "pre": [],
+   "post": []
+  },
+  {
+   "key": "THE PACK",
+   "title": "THE PACK",
+   "headers": [
+    "item",
+    "who",
+    "attuned",
+    "notes",
+    "since",
+    "file"
+   ],
+   "pre": [],
+   "post": []
+  },
+  {
+   "key": "AT HOME",
+   "title": "AT HOME",
+   "headers": [
+    "item",
+    "who",
+    "attuned",
+    "notes",
+    "since",
+    "file"
+   ],
+   "pre": [],
+   "post": []
+  },
+  {
+   "key": "VERIFY",
+   "title": "⚠ [VERIFY]",
+   "headers": [
+    "item",
+    "why",
+    "since"
+   ],
+   "pre": [],
+   "post": []
+  },
+  {
+   "key": "GONE",
+   "title": "GONE",
+   "headers": [
+    "item",
+    "where it went",
+    "since"
+   ],
+   "pre": [],
+   "post": []
+  },
+  {
+   "key": "FILES",
+   "title": "FILES -> INVENTORY",
+   "headers": [
+    "file",
+    "section",
+    "note"
+   ],
+   "pre": [],
+   "post": []
+  }
+ ],
+ "rows": []
+}

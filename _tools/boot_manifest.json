@@ -1,0 +1,116 @@
+{
+  "_comment": "The boot set, checked together by _tools/boot_check.py at every session open. class = the file's edit class (CLAUDE.md ## 0): RULE = edited only on the player's ruling, never during play; CARD = rewritten by the close procedure, never a log; CONTRACT = extend-only (add a value, never change one); RESERVE = DM-only, append rows under the named headings. min/max_bytes = the size band (a shrink below the floor is the truncation signature; `--manifest` refreshes the bands). headings = must appear exactly once. rows_only_under = a row matching the pattern may live only under that heading. allow_missing = basenames a pointer may name without the file being on disk (a warning, not an error) - a retired file the rule files still mention, a per-module file (DM_BRIEF.md, CLOCK.md), a file the user supplies (the SRD, books.json), or an illustrative example path in _schema.md.",
+  "allow_missing": [
+    "magic-items.md",
+    "_PROVENANCE.md",
+    "DM_BRIEF.md",
+    "CLOCK.md",
+    "books.json",
+    "company-register.html",
+    "PLAYER_MAPS.json",
+    "creature-young-black-dragon.md",
+    "faction-river-wardens.md",
+    "item-old-spellbook.md",
+    "location-rivertown.md",
+    "location-the-lantern-inn.md",
+    "npc-innkeeper-mara.md",
+    "pc-hero.md",
+    "quest-q01-the-old-mill.md",
+    "race-dwarf.md",
+    "graph.json",
+    "roll_log.csv"
+  ],
+  "files": {
+    "CLAUDE.md": {
+      "class": "RULE",
+      "min_bytes": 18000,
+      "max_bytes": 48000,
+      "headings": [
+        "## 0",
+        "## 1",
+        "## 2",
+        "## 3",
+        "## 4",
+        "## 5",
+        "## 6",
+        "## 7"
+      ]
+    },
+    "_RESUME.md": {
+      "class": "CARD",
+      "min_bytes": 1500,
+      "max_bytes": 20000,
+      "headings": [],
+      "headings_regex": [
+        "^S\\d+ STARTS HERE"
+      ]
+    },
+    "_INDEX.md": {
+      "class": "RULE",
+      "min_bytes": 7000,
+      "max_bytes": 24000,
+      "headings": [
+        "## always-loaded",
+        "## rule-canon",
+        "## current module",
+        "## DM-reserve",
+        "## procedures"
+      ]
+    },
+    "_schema.md": {
+      "class": "CONTRACT",
+      "min_bytes": 9000,
+      "max_bytes": 26000,
+      "headings": [
+        "## Identifiers",
+        "## Common core fields",
+        "## Per-domain fields",
+        "## Relationship vocabulary",
+        "## Embedded-block discipline",
+        "## Quest triggers",
+        "## Quest pull-conditions"
+      ]
+    },
+    "_glossary.md": {
+      "class": "RULE",
+      "min_bytes": 6000,
+      "max_bytes": 24000,
+      "headings": [
+        "## the game loop",
+        "## files and state",
+        "## play discipline",
+        "## DM machinery"
+      ]
+    },
+    "DM_GUIDE.md": {
+      "class": "RESERVE",
+      "min_bytes": 5000,
+      "max_bytes": 120000,
+      "headings": [
+        "## ORIENTATION",
+        "## purpose & directives",
+        "## PULL-ENGINE",
+        "## watch-clocks",
+        "## release log"
+      ],
+      "rows_only_under": [
+        {
+          "pattern": "^S\\d+[^|\\n]{0,40}\\|",
+          "heading": "## release log"
+        },
+        {
+          "pattern": "^20\\d\\d-\\d\\d-\\d\\d[^|\\n]{0,40}\\|",
+          "heading": "## release log"
+        },
+        {
+          "pattern": "^- \\*\\*(S\\d+|20\\d\\d-)[^\\n]{0,60}(RELEASED|releases|SHOWN AT|RULED CANON|WITHDRAWN)",
+          "heading": "## release log"
+        },
+        {
+          "pattern": "^\\| \\*?\\*?[a-z0-9\\-]+\\*?\\*? \\| [^|]*\\| [^|]*\\|",
+          "heading": "## watch-clocks"
+        }
+      ]
+    }
+  }
+}
