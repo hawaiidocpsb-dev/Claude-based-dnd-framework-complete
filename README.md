@@ -1,14 +1,34 @@
 <!-- FILE-START · S0 · 2026-11-29 -->
 
-# A framework for running a long, persistent, rules-honest D&D campaign with Claude
+# DM Framework — run a long, persistent, rules-honest D&D campaign with Claude as your Dungeon Master
 
-This is the working machinery of a long solo Dungeons & Dragons (5e, 2024 rules) campaign run with Claude as the Dungeon Master — about eighty sessions and a dozen modules — built over many sessions by a player and his DM persona together, one failure and one fix at a time. It is published as **the framework and the lessons learned**: the rules the DM follows, the file architecture, the tools, the module-building workshop, and a long list of what went wrong and what fixed it. None of the campaign itself is here — no characters, places, sessions or story — and no published game text.
+An AI can run one scene beautifully. Running a *campaign* is harder. Over dozens of sessions it has to remember what happened, keep secrets from the player it is talking to, roll honestly, keep every number straight, and start each new conversation with no memory of the last.
 
-Built by **hawaiidocpsb-dev** and the DM persona.
+This is the machinery one table built to solve that, over about eighty sessions and a dozen modules of solo Dungeons & Dragons (5e, 2024 rules). It is an empty, ready-to-play campaign folder: copy it, add your character, and start session one.
+
+**What makes it different**
+
+- **Modules are built and audited before you play them.** The DM writes or adapts a module to a spec, then separate fresh agents put it through a blind rules audit, a setting check, and a red team that plays your real habits against it. It is frozen before play and run as written.
+- **A spoiler firewall, so the player can own the folder.** Everything the DM writes ahead of play is sealed. A git hook refuses any commit that leaks a sealed name into a file the player reads.
+- **Honest dice, shown.** A fair roller logs every die. The outcomes are written down before the roll, and DM mistakes are rolled back, not noted.
+- **A record that survives the conversation.** Every person, place and item is a plain Markdown file. State is written the moment it changes. A status card tells the next conversation exactly where play stopped.
+- **It checks itself.** Boot checks, truncation tripwires, a stale-file sweep and a ledger with an age gate catch drift before it reaches the table.
+
+**Quick start**
+
+1. Copy this folder and run `git init`, then `git config core.hooksPath _tools/hooks`.
+2. Download the free System Reference Document 5.2.1 from Wizards of the Coast into `srd/` (not included here).
+3. Fill in your table's settings and make your character from the templates.
+4. Open the folder with Claude Code (or any agent that can run shell commands there) and say you are starting session one.
+5. When you are done, say "let's wrap". The close procedure saves everything and commits.
+
+The full steps are under **How to start** below. None of the original campaign is here — no characters, places, sessions or story — and no published game text.
+
+Built by **hawaiidocpsb-dev**, with Claude as the DM and co-author.
 
 ## What problem it solves
 
-An AI can run a scene beautifully. Running a *campaign* is harder: across eighty sessions it has to remember what happened, keep secrets, roll honestly, not invent pressure, not decide for the player, keep every number straight, and boot cleanly into a new conversation with no memory of the last. This framework is the answer one table arrived at.
+An AI can run a scene beautifully. Running a *campaign* is harder: over many sessions it has to remember what happened, keep secrets, roll honestly, not invent pressure, not decide for the player, keep every number straight, and boot cleanly into a new conversation with no memory of the last. This framework is the answer one table arrived at.
 
 ## The design ideas
 
@@ -37,7 +57,6 @@ An AI can run a scene beautifully. Running a *campaign* is harder: across eighty
 | `skills/` | the close procedure, the pre-send sentinel scanner, the purchased-module ingest procedure |
 | `pc/ npc/ locations/ items/ factions/ quests/ creatures/ abilities/ races/` | one template per kind, an empty index each, and one example PC |
 | `state/ sessions/ modules/ _RESUME.md` | an empty campaign ready for session one |
-| `SCRUB_LOG.md` | how this copy was made from a live campaign, and what was left out |
 
 **The tools** (`_tools/`, all plain Python 3, standard library except where noted): `graph_extract` (builds the graph), `check_consistency` and `boot_check` (integrity and vocabulary), `manifest_check` (mid-body truncation), `firewall_check` + `hooks/` (the spoiler firewall), `git_safe` (git over a bridge that cannot delete), `roll` (dice), `sheet` (character numbers), `inventory` (items, and the player-facing Register), `explore` (rooms seen and explored, EXITS, the player's known-ground page), `site_maps` (scaled player maps revealed as seen; needs Pillow), `threads_due` and `pull_due` (what is near the party; what the world could bring to it), `calls_check` (the open-calls ledger and its age gate), `stale_check` (objects that fell behind the play record), `state_lint`, `inventory_check`, `quest_audit`, `rotation_audit`, `rotate_logs` (keep live files thin), `close_checks` and `close_sweep` (the bundled close runners), `backup_campaign`, `srd` (serves the SRD one entry at a time), `lore` (serves the owner's own sourcebooks one section at a time), `module_ingest` (a purchased adventure PDF to a playable kit; needs poppler-utils and tesseract, and subagents to do the reading). In `_workshop/tools/`: `stat_blocks`, `audit_packet`, `exits_check`, `balance_calc`.
 
